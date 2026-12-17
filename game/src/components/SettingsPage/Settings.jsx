@@ -33,7 +33,7 @@ function createStep(name) {
 }
 
 export default function Settings({
-                                     possibleSteps,
+                                     moves,
                                      setPossibleSteps
                                  }) {
     const [customCount, setCustomCount] = useState("");
@@ -54,7 +54,7 @@ export default function Settings({
         }
 
         try {
-            const updatedSteps = [...possibleSteps];
+            const updatedSteps = [...moves];
 
             while (updatedSteps.length > newCount) {
                 updatedSteps.pop();
@@ -163,7 +163,7 @@ export default function Settings({
 
                 <select
                     className="settings__select"
-                    value={possibleSteps.length}
+                    value={moves.length}
                     onChange={event =>
                         changeCount(event.target.value)
                     }
@@ -178,9 +178,9 @@ export default function Settings({
                         );
                     })}
 
-                    {possibleSteps.length > 21 && (
-                        <option value={possibleSteps.length}>
-                            {possibleSteps.length}
+                    {moves.length > 21 && (
+                        <option value={moves.length}>
+                            {moves.length}
                         </option>
                     )}
                 </select>
@@ -228,7 +228,7 @@ export default function Settings({
             </p>
 
             <div className="settings__list">
-                {possibleSteps.map((step, index) => (
+                {moves.map((step, index) => (
                     <div
                         key={step.id}
                         className="settings__item"

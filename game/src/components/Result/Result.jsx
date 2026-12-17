@@ -1,15 +1,15 @@
 import "./Result.css";
 
-export default function Result({steps, stepComputer, stepPlayer, startNewGame, hmac, secretKey}) {
+export default function Result({steps, computerMove, stepPlayer, startNewGame, hmac, secretKey}) {
 
     const n = steps.length;
 
     const playerIndex = steps.map(x => x.value).indexOf(stepPlayer);
-    const computerIndex = steps.map(x => x.value).indexOf(stepComputer);
+    const computerIndex = steps.map(x => x.value).indexOf(computerMove);
 
     let result;
 
-    if (stepPlayer === "" || stepComputer === "") {
+    if (stepPlayer === "" || computerMove === "") {
         result = "";
     } else if (playerIndex === computerIndex) {
         result = "Draw";
@@ -19,7 +19,6 @@ export default function Result({steps, stepComputer, stepPlayer, startNewGame, h
 
         result = isWin ? "Win!" : "Lose!";
     }
-
 
     return (
         <section className="result-panel">

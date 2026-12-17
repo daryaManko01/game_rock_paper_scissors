@@ -8,7 +8,7 @@ import {useState} from "react";
 
 export default function App() {
 
-    const [possibleSteps, setPossibleSteps] = useState([
+    const [moves, setMoves] = useState([
         { id: "rock", value: "Rock", label: "Rock" },
         { id: "paper", value: "Paper", label: "Paper" },
         { id: "scissors", value: "Scissors", label: "Scissors" },
@@ -29,12 +29,12 @@ export default function App() {
 
                 <main className="app__main">
                     <Routes>
-                        <Route path="/" element={<GameScreen possibleSteps={possibleSteps}/>}/>
+                        <Route path="/" element={<GameScreen moves={moves}/>}/>
                         <Route path="/settings" element=
                             {
                                 <Settings
-                                    possibleSteps={possibleSteps}
-                                    setPossibleSteps={setPossibleSteps}
+                                    moves={moves}
+                                    setPossibleSteps={setMoves}
                                 />
                             }/>
                     </Routes>
